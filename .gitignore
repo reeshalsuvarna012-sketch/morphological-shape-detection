@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Generated files (recreated by training)
+backend/model.pkl
+dataset/synthetic/
+
+# MPEG7 dataset (download separately, see README)
+dataset/mpeg7/*
+!dataset/mpeg7/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

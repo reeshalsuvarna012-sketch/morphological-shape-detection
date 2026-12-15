@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morphological Shape Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <h1>Morphological Shape Detector</h1>
+      <p>Draw a shape or upload an image — classified using Hit-or-Miss Transform + SVM</p>
+      <span id="statusBadge" class="badge checking">Checking server...</span>
+    </header>
+
+    <div class="main">
+
+      <!-- Left Panel: Input -->
+      <div class="panel left-panel">
+        <h2>Input</h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('draw')">Draw Shape</button>
+          <button class="tab" onclick="switchTab('upload')">Upload Image</button>
+        </div>
+
+        <!-- Draw Tab -->
+        <div id="tab-draw" class="tab-content active">
+          <p class="hint">Draw any shape on the black canvas below</p>
+          <div class="canvas-wrap">
+            <canvas id="canvas" width="280" height="280"></canvas>
+          </div>
+          <div class="brush-row">
+            <label>Brush size</label>
+            <input type="range" id="brushSize" min="4" max="30" value="12">
+            <span id="brushVal">12</span>px
+          </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div id="tab-upload" class="tab-content">
+          <p class="hint">Upload a binary/grayscale shape image</p>
+          <div class="upload-box" id="dropZone"
+               ondrop="handleDrop(event)"
+               ondragover="event.preventDefault()">
+            <input type="file" id="fileInput" accept="image/*" hidden
+                   onchange="handleFile(this.files[0])">
+            <div class="upload-icon">📁</div>
+            <p>Drop image here or</p>
+            <button onclick="document.getElementById('fileInput').click()">Browse File</button>
+          </div>
+          <div id="previewWrap" class="hidden">
+            <img id="previewImg" src="" alt="preview">
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-row">
+          <button id="predictBtn" class="btn-primary" onclick="predict()" disabled>
+            Classify Shape
+          </button>
+          <button class="btn-secondary" onclick="clearAll()">Clear</button>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Results -->
+      <div class="panel right-panel">
+        <h2>Results</h2>
+
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-icon">🔍</div>
+          <p>Draw or upload a shape and click <strong>Classify Shape</strong></p>
+        </div>
+
+        <div id="resultBox" class="hidden">
+
+          <!-- Main Result -->
+          <div class="result-main">
+            <div class="shape-icon" id="shapeIcon">●</div>
+            <div class="result-text">
+              <h3 id="shapeName">-</h3>
+              <p id="datasetTag" class="dataset-tag">-</p>
+            </div>
+            <div class="confidence-circle">
+              <svg viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none"
+                        stroke="#e8e8e8" stroke-width="8"/>
+                <circle id="confRing" cx="40" cy="40" r="34" fill="none"
+                        stroke="#3B8BD4" stroke-width="8"
+                        stroke-dasharray="213.6" stroke-dashoffset="213.6"
+                        stroke-linecap="round"
+                        transform="rotate(-90 40 40)"/>
+              </svg>
+              <div class="conf-label">
+                <span id="confNum">0</span>%
+              </div>
+            </div>
+          </div>
+
+          <!-- Hit-or-Miss Patterns -->
+          <div class="section">
+            <h4>Hit-or-Miss Patterns Detected</h4>
+            <div id="hmtGrid" class="hmt-grid"></div>
+          </div>
+
+          <!-- Top 10 Probabilities -->
+          <div class="section">
+            <h4>Top 10 Matches</h4>
+            <div id="probBars"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Datasets: <strong>MPEG7 (Temple University)</strong> + <strong>Synthetic Shapes</strong>
+         &nbsp;|&nbsp; Model: <strong>SVM + Morphological Hit-or-Miss Transform</strong></p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
